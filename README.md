@@ -2,9 +2,9 @@
 
 [Visit the portfolio](https://kushalvadhar.github.io/arcade-portfolio/) · [Recruiter view](https://kushalvadhar.github.io/arcade-portfolio/#profile) · [Try the Nexus AI example](https://kushalvadhar.github.io/arcade-portfolio/#work/nexus-ai)
 
-[![Kushal Vadhar, Flutter developer and frontend engineer](assets/preview.jpg)](https://kushalvadhar.github.io/arcade-portfolio/)
+[![Kushal Vadhar, Software Developer & Flutter Developer](assets/preview.jpg)](https://kushalvadhar.github.io/arcade-portfolio/)
 
-I build Flutter apps for Android, iOS and the web. This portfolio takes you from a rooftop to a nighttime mailbox, with six projects along the way.
+I'm a software developer building Flutter apps for Android, iOS and the web. This portfolio takes you from a rooftop to a nighttime mailbox, with six projects along the way.
 
 ## Pick a skyline
 
