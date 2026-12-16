@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 22" shape-rendering="crispEdges">
+  <defs>
+    <pattern id="glass" width="9" height="6" patternUnits="userSpaceOnUse">
+      <rect width="8" height="6" fill="#47eafa"/>
+      <path fill="#83b8ff" d="M0 0h8v2H0zM2 3h2v1H2zM1 4h4v2H1z"/>
+    </pattern>
+    <g id="coach">
+      <path fill="#17112c" d="M0 5h100v14H89v3H76v-3H24v3H10v-3H0zM14 0h15v3H14zM69 0h15v3H69z"/>
+      <path fill="#a089d9" d="M2 2h96v16H2z"/>
+      <path fill="#ffeae0" d="M2 2h96v2H2z"/>
+      <path fill="#2f2157" d="M2 5h96v8H2z"/>
+      <rect x="6" y="6" width="88" height="6" fill="url(#glass)"/>
+      <path fill="#ff627f" d="M2 13h96v2H2z"/>
+      <path fill="#624e94" d="M2 16h96v2H2z"/>
+      <path fill="#352350" d="M12 5h8v13h-8zM75 5h8v13h-8z"/>
+      <path fill="#ffca67" d="M13 6h6v6h-6zM76 6h6v6h-6z"/>
+    </g>
+  </defs>
+  <use href="#coach" x="0"/><use href="#coach" x="100"/>
+  <path fill="#191439" d="M200 4h78v2h4v2h4v2h4v2h4v2h4v2h2v4h-27v2h-16v-3h-31v3h-15v-3h-11z"/>
+  <path fill="#dfcaff" d="M202 2h74v2h5v2h4v2h4v2h4v2h4v2h3v4h-98z"/>
+  <path fill="#2a2058" d="M202 5h77v2h5v2h4v2h4v2h-90z"/>
+  <path fill="#6deefc" d="M271 6h8v2h5v2h4v2h-17z"/>
+  <rect x="206" y="6" width="58" height="6" fill="url(#glass)"/>
+  <path fill="#ff637c" d="M202 13h90v2h-90z"/>
+  <path fill="#fff7a1" d="M294 14h6v3h-6z"/>
+  <path fill="#ff3a86" d="M1 13h6v3H1z"/>
+</svg>
