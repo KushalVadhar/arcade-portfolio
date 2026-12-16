@@ -41,7 +41,7 @@
 
   function rememberScene(scene){
     const url = new URL(location.href);
-    if(scene==='sunset')url.searchParams.delete('scene');
+    if(scene===defaultSky)url.searchParams.delete('scene');
     else url.searchParams.set('scene',scene);
     try { history.replaceState(history.state,'',url); } catch { /* File previews can disallow query edits. */ }
   }
@@ -104,8 +104,7 @@
     selectScene(scenes[(index+1)%scenes.length]);
   };
   window.addEventListener('popstate',()=>{
-    const scene = new URLSearchParams(location.search).get('scene');
-    selectScene(scenes.includes(scene)?scene:'sunset',false);
+    selectScene(readSky(),false);
   });
 
   pet.onclick=()=>{
@@ -133,4 +132,44 @@
   }
   document.addEventListener('pointerdown',dismissOutside);
   document.addEventListener('focusin',dismissOutside);
+})();
+
+// Click fires after a completed tap, so scrolling the page never triggers a burst.
+(() => {
+  const rooftop = document.getElementById('home');
+  const bursts = new Set();
+  rooftop.addEventListener('click',event=>{
+    if(motion.matches || event.defaultPrevented || event.target.closest('a,button,#gift,.hud'))return;
+    if(bursts.size>=3)return;
+    const scene = document.documentElement.dataset.scene;
+    const box = rooftop.getBoundingClientRect();
+    const burst = document.createElement('span');
+    burst.className = 'sky-burst';
+    burst.dataset.effect = scene;
+    burst.setAttribute('aria-hidden','true');
+    burst.style.left = event.clientX-box.left+'px';
+    burst.style.top = event.clientY-box.top+'px';
+
+    const petals = scene==='sakura';
+    const count = scene==='sunset' ? 16 : 10;
+    const phase = Math.random()*.6;
+    for(let i=0;i<count;i++){
+      const spark = document.createElement('i');
+      const angle = phase+i*2*Math.PI/count;
+      const radius = (i%2 ? 48 : 76)+Math.random()*14;
+      const x = Math.cos(angle)*radius;
+      const y = Math.sin(angle)*radius*(petals ? .55 : 1);
+      spark.style.setProperty('--x',Math.round(x)+'px');
+      spark.style.setProperty('--y',Math.round(y)+'px');
+      spark.style.setProperty('--angle',Math.round(angle*180/Math.PI)+'deg');
+      spark.style.animationDuration = (petals ? 950 : 650)+Math.round(Math.random()*200)+'ms';
+      burst.append(spark);
+    }
+    rooftop.append(burst);
+    bursts.add(burst);
+    setTimeout(()=>{
+      burst.remove();
+      bursts.delete(burst);
+    },1200);
+  });
 })();

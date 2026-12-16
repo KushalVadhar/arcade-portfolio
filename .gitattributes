@@ -1,0 +1,2 @@
+# vCard uses CRLF records, including on GitHub Pages.
+*.vcf -text whitespace=cr-at-eol

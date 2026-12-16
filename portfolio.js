@@ -324,6 +324,41 @@ function drawCover(canvas, project, seed) {
 }
 const projectDialog = $('#project');
 const recruiter = $('#recruiter');
+const playerCard = $('#player-card');
+const flip = $('#flip');
+function setCardSide(back){
+  flip.classList.toggle('flipped',back);
+  flip.setAttribute('aria-label',back ? 'Portfolio QR code. Flip to portrait' : 'Flip player card to show portfolio QR code');
+  flip.style.removeProperty('--tilt');
+  flip.style.removeProperty('--glint');
+}
+function openPlayerCard(){
+  // Leave collectible artwork off the initial page load.
+  for(const image of playerCard.querySelectorAll('img[data-src]')){
+    image.src=image.dataset.src;
+    image.removeAttribute('data-src');
+  }
+  setCardSide(false);
+  playerCard.showModal();
+  playerCard.scrollTop=0;
+}
+flip.onclick=()=>{
+  setCardSide(!flip.classList.contains('flipped'));
+  tone(880,.12,.06);
+};
+flip.onpointermove=event=>{
+  // Keep the QR code flat to help phone cameras read it.
+  if(motion.matches || event.pointerType!=='mouse' || flip.classList.contains('flipped'))return;
+  const box=flip.getBoundingClientRect();
+  const x=clamp((event.clientX-box.left)/box.width);
+  const y=clamp((event.clientY-box.top)/box.height);
+  flip.style.setProperty('--tilt',`rotateX(${(0.5-y)*16}deg) rotateY(${(x-0.5)*22}deg)`);
+  flip.style.setProperty('--glint', (x*75+y*25)+'%');
+};
+flip.onpointerleave=()=>{
+  flip.style.removeProperty('--tilt');
+  flip.style.removeProperty('--glint');
+};
 const projectRoute = p=>'#work/'+p.name.toLowerCase().replaceAll(' ','-');
 function openProject(p,index){
   $('#details').innerHTML = `<div class="kicker pixel" style="color:${p.color}">Project 0${index+1}</div>
@@ -348,7 +383,9 @@ function syncPanel(){
   const index=projects.findIndex(p=>projectRoute(p)===hash);
   if(projectDialog.open)projectDialog.close();
   if(recruiter.open)recruiter.close();
-  if(hash==='#profile'){
+  if(playerCard.open)playerCard.close();
+  if(hash==='#card')openPlayerCard();
+  else if(hash==='#profile'){
     recruiter.showModal();
     recruiter.scrollTop=0;
   }else if(index!==-1) openProject(projects[index],index);
@@ -359,14 +396,14 @@ function showPanel(hash){
   syncPanel();
 }
 function dismiss(dialog){
-  if(dialog!==recruiter && dialog!==projectDialog){
+  if(dialog!==recruiter && dialog!==projectDialog && dialog!==playerCard){
     dialog.close();
     return;
   }
   if(history.state?.panel){
     history.back();
   }else{
-    const target=dialog===recruiter ? '#home' : '#projects';
+    const target=dialog===projectDialog ? '#projects' : '#home';
     history.replaceState(null,'',target);
     dialog.close();
     $(target).scrollIntoView({behavior:'instant'});
@@ -377,7 +414,7 @@ document.addEventListener('click',event=>{
   if(share){
     copyText(location.href,share.closest('dialog').querySelector('.feedback'),'Link copied');
   }
-  const a=event.target.closest('a[href="#profile"], #samples a');
+  const a=event.target.closest('a[href="#profile"], a[href="#card"], #samples a');
   if(a && !event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey){
     event.preventDefault();
     showPanel(a.hash);

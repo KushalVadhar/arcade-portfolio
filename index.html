@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-scene="sakura">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -10,12 +10,17 @@
   <meta property="og:description" content="See my mobile and web projects, try a Nexus AI workflow, or get in touch about a role.">
   <meta property="og:type" content="website">
   <meta property="og:image" content="https://kushalvadhar.github.io/arcade-portfolio/assets/preview.jpg">
+  <meta property="og:image:alt" content="Kushal Vadhar's pixel art portfolio overlooking Mount Fuji under cherry blossoms">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="assets/bot.svg">
   <script>
     // Start only the requested panorama, including on shared scene links.
-    const requestedSky = new URLSearchParams(location.search).get('scene');
-    const firstSky = ['moonrise','sakura'].includes(requestedSky) ? requestedSky : 'sunset';
+    const defaultSky = 'sakura';
+    function readSky(){
+      const requested = new URLSearchParams(location.search).get('scene');
+      return ['sakura','sunset','moonrise'].includes(requested) ? requested : defaultSky;
+    }
+    const firstSky = readSky();
     document.documentElement.dataset.scene = firstSky;
     const preloadSky = document.createElement('link');
     preloadSky.rel = 'preload';
@@ -27,6 +32,7 @@
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="nexus-preview.css">
   <link rel="stylesheet" href="rooftop.css">
+  <link rel="stylesheet" href="player.css">
   <script src="nexus-preview.js" defer></script>
   <script src="portfolio.js" defer></script>
   <script src="rooftop.js" defer></script>
@@ -44,6 +50,8 @@
     <symbol id="sound" viewBox="0 0 24 24"><path d="M1 9h4V7h2V5h2V3h3v18H9v-2H7v-2H5v-2H1z"/></symbol>
     <symbol id="pad" viewBox="0 0 26 16"><path d="M4 0h6v2h6V0h6v2h2v4h2v10h-5v-2h-2v-2H7v2H5v2H0V6h2V2h2z"/><path fill="#18132f" d="M6 4h2v2h2v2H8v2H6V8H4V6h2zm10 3h2v2h-2zm4-3h2v2h-2z"/></symbol>
     <symbol id="down" viewBox="0 0 22 18"><path d="M1 0h4v3h4v3h4V3h4V0h4v4h-4v3h-4v3H9V7H5V4H1zm0 8h4v3h4v3h4v-3h4V8h4v4h-4v3h-4v3H9v-3H5v-3H1z"/></symbol>
+    <symbol id="id-icon" viewBox="0 0 22 18"><path fill-rule="evenodd" d="M0 1h22v16H0zm2 2v12h18V3zm3 2h4v4H5zm-1 5h6v3H4zm8-4h6v2h-6zm0 4h5v2h-5z"/></symbol>
+    <symbol id="flip-icon" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" d="M3 11a9 9 0 0 1 15-6l3 3m0-6v6h-6m6 5a9 9 0 0 1-15 6l-3-3m0 6v-6h6"/></symbol>
     <symbol id="arrow" viewBox="0 0 20 20"><path d="M2 9h12l-5-5 2-2 8 8-8 8-2-2 5-5H2z"/></symbol>
   </svg>
   <a class="skip" href="#projects">Skip to projects</a>
@@ -83,10 +91,12 @@
       <div class="sky">
         <img id="panorama" width="1672" height="941" alt="" fetchpriority="high">
         <script>document.getElementById('panorama').src = preloadSky.href;</script>
-        <noscript><img src="assets/sunset.webp" alt=""></noscript>
+        <noscript><img src="assets/sakura.webp" alt=""></noscript>
         <div class="sparkles" aria-hidden="true"></div>
         <div class="weather" aria-hidden="true"></div>
-        <div class="marker pixel" aria-hidden="true">1P</div>
+        <a class="player" href="#card" aria-label="Open Kushal’s player card" aria-haspopup="dialog">
+          <span class="marker pixel" aria-hidden="true"><span>1P</span><span>Player card</span></span>
+        </a>
         <button id="sky-switch" tabindex="-1" aria-label="Next rooftop scene" title="Change scene"></button>
         <button id="pet" aria-label="Pet Pixel the rooftop cat" aria-controls="gift" aria-expanded="false">
           <svg aria-hidden="true"><use href="#heart"/></svg>
@@ -94,7 +104,7 @@
         <div id="gift" hidden>
           <button aria-label="Close wallpaper gift">×</button>
           <strong class="pixel">Purr!</strong>
-          <a href="assets/sunset.webp" download="Sunset.webp"><svg aria-hidden="true"><use href="#resume-icon"/></svg>Save wallpaper</a>
+          <a href="assets/sakura.webp" download="Sakura.webp"><svg aria-hidden="true"><use href="#resume-icon"/></svg>Save wallpaper</a>
         </div>
       </div>
       <div class="hud wide">
@@ -108,14 +118,14 @@
         <div class="arcade-tools">
           <div class="scenes" role="group" aria-label="Choose a rooftop scene">
             <span class="pixel">Scene</span>
-            <button data-sky="sunset" aria-label="Sunset" aria-pressed="true">
+            <button data-sky="sakura" aria-label="Sakura" aria-pressed="true">
+              <svg viewBox="0 0 20 20" aria-hidden="true"><path fill="#ff91c2" d="M7 1h2v1h2V1h2v2h1v3h2V5h2v1h2v3h-1v2h-2v1h-3v1h2v2h1v2h-2v2h-4v-2H9v2H5v-2H3v-2h1v-2h2v-1H3v-1H1V9H0V6h2V5h2v1h2V3h1z"/><path fill="#ff528c" d="M9 6h2v3h4v2h-3v3h-1v-2H9v2H8v-3H5V9h4z"/><path fill="#fff5ae" d="M9 9h2v2H9z"/></svg>
+            </button>
+            <button data-sky="sunset" aria-label="Sunset" aria-pressed="false">
               <svg viewBox="0 0 20 20" aria-hidden="true"><path fill="#ffca44" d="M9 0h2v3H9zM2 3h2v1h1v2H3V5H2zm13 1h1V3h2v2h-1v1h-2zM0 9h3v2H0zm17 0h3v2h-3zM7 5h6v1h1v1h1v6H5V7h1V6h1z"/><path fill="#ff8057" d="M1 13h18v2H1zm4 3h10v1H5zm3 2h4v2H8z"/></svg>
             </button>
             <button data-sky="moonrise" aria-label="Moonrise" aria-pressed="false">
               <svg viewBox="0 0 20 20" aria-hidden="true"><path fill="#77eaff" d="M7 1h4v1H9v2H7v6h1v2h2v1h2v1h5v-1h2v2h-2v2h-3v2H7v-1H5v-1H3v-2H2v-2H1V7h1V5h2V3h3z"/><path fill="#f4ffff" d="M14 1h1v2h2v1h-2v2h-1V4h-2V3h2zm-4 6h2v2h-2zm7 1h2v2h-2z"/></svg>
-            </button>
-            <button data-sky="sakura" aria-label="Sakura" aria-pressed="false">
-              <svg viewBox="0 0 20 20" aria-hidden="true"><path fill="#ff91c2" d="M7 1h2v1h2V1h2v2h1v3h2V5h2v1h2v3h-1v2h-2v1h-3v1h2v2h1v2h-2v2h-4v-2H9v2H5v-2H3v-2h1v-2h2v-1H3v-1H1V9H0V6h2V5h2v1h2V3h1z"/><path fill="#ff528c" d="M9 6h2v3h4v2h-3v3h-1v-2H9v2H8v-3H5V9h4z"/><path fill="#fff5ae" d="M9 9h2v2H9z"/></svg>
             </button>
             <output class="sr" id="sky-message"></output>
           </div>
@@ -220,12 +230,49 @@
       <a class="btn pixel" href="assets/Kushal-Vadhar-Resume.pdf" download><svg><use href="#resume-icon"/></svg>Resume</a>
       <a class="btn pixel secondary" href="mailto:kushalvadhar@gmail.com"><svg><use href="#mail"/></svg>Email me</a>
       <button class="copy-link" data-share><svg><use href="#link-icon"/></svg>Copy profile link</button>
+      <a class="copy-link" href="#card" aria-haspopup="dialog"><svg><use href="#id-icon"/></svg>Player card</a>
     </div>
     <div class="feedback" role="status"></div>
   </dialog>
   <dialog id="project" aria-labelledby="project-title">
     <button class="close" aria-label="Close project" autofocus>×</button>
     <div id="details"></div>
+  </dialog>
+  <dialog id="player-card" aria-label="Kushal Vadhar’s player card">
+    <div class="card-toolbar">
+      <span class="pixel"><svg><use href="#id-icon"/></svg> Player card</span>
+      <button class="close" aria-label="Close player card">×</button>
+    </div>
+    <button id="flip" aria-label="Flip player card to show portfolio QR code">
+      <span class="tilt">
+        <span class="card-sides">
+          <span class="card-side card-front">
+            <img class="portrait" data-src="assets/player.webp" alt="">
+            <span class="card-top">
+              <span class="edition pixel">Sakura <b>✦</b> 001</span>
+              <span class="card-hearts" aria-hidden="true"><svg><use href="#heart"/></svg><svg><use href="#heart"/></svg><svg><use href="#heart"/></svg></span>
+            </span>
+            <span class="card-info">
+              <strong>Kushal Vadhar</strong>
+              <span>Flutter Developer &amp; Frontend Engineer</span>
+            </span>
+            <span class="foil"></span>
+          </span>
+          <span class="card-side card-back">
+            <span class="pixel">Scan for portfolio</span>
+            <img class="qr" width="164" height="164" data-src="assets/profile-qr.svg" alt="QR code linking to Kushal's portfolio">
+            <strong>Kushal Vadhar</strong>
+            <span>kushalvadhar@gmail.com</span>
+          </span>
+        </span>
+      </span>
+      <span class="flip-prompt"><svg><use href="#flip-icon"/></svg>Flip card</span>
+    </button>
+    <div class="card-actions">
+      <a class="btn pixel" href="assets/Kushal-Vadhar.vcf" download><svg><use href="#resume-icon"/></svg>Save contact</a>
+      <button class="copy-link" data-share><svg><use href="#link-icon"/></svg>Copy link</button>
+    </div>
+    <div class="feedback" role="status"></div>
   </dialog>
   <dialog id="arcade" aria-labelledby="game-title">
     <button class="close" aria-label="Close game">×</button>

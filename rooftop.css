@@ -183,3 +183,45 @@
   .intro .quick-link{margin-top:14px}
   .marker{display:none}
 }
+
+/* Short pixel effects stay behind the lettering and never capture a tap. */
+.sky-burst{position:absolute;z-index:-1;pointer-events:none}
+.sky-burst i{
+  position:absolute;
+  width:7px;
+  height:4px;
+  background:#fff8be;
+  box-shadow:-5px 0 #ffd043,-9px 0 #ff7a29,0 0 8px #ffbf2f;
+  animation:gold-burst ease-out both;
+}
+.sky-burst[data-effect="moonrise"] i{
+  width:4px;
+  height:4px;
+  background:#fff;
+  box-shadow:0 -4px #8afaff,0 4px #8afaff,4px 0 #8afaff,-4px 0 #8afaff,0 0 10px 4px #66beff;
+  animation-name:star-burst;
+}
+.sky-burst[data-effect="sakura"] i{
+  width:10px;
+  height:7px;
+  background:#ffafd4;
+  box-shadow:3px -3px #ffe4ee,-3px 3px #fb629b;
+  animation-name:petal-burst;
+}
+@keyframes gold-burst{
+  from{transform:rotate(var(--angle)) scale(.5)}
+  62%{transform:translate(var(--x),var(--y)) rotate(var(--angle));opacity:1}
+  to{transform:translate(calc(var(--x)*1.2),calc(var(--y)*1.2 + 20px)) rotate(var(--angle)) scale(.3);opacity:0}
+}
+@keyframes star-burst{
+  from{transform:scale(.25)}
+  52%{transform:translate(var(--x),var(--y));opacity:1}
+  to{transform:translate(calc(var(--x)*1.1),calc(var(--y)*1.1 - 14px)) scale(.25);opacity:0}
+}
+@keyframes petal-burst{
+  from{transform:rotate(var(--angle)) scale(.5)}
+  38%{transform:translate(var(--x),calc(var(--y) - 40px)) rotate(calc(var(--angle) + 120deg))}
+  67%{opacity:1}
+  to{transform:translate(calc(var(--x)*1.45 - 24px),calc(var(--y) + 55px)) rotate(calc(var(--angle) + 350deg)) scaleY(.55);opacity:0}
+}
+@media(prefers-reduced-motion:reduce){.sky-burst{display:none}}
