@@ -13,30 +13,96 @@
   skyline.width = 480;
   skyline.height = 300;
   const bg = skyline.getContext('2d');
-  const sunset = bg.createLinearGradient(0,0,0,108);
-  sunset.addColorStop(0,'#191047');
-  sunset.addColorStop(.55,'#973777');
-  sunset.addColorStop(1,'#fa7761');
-  bg.fillStyle = sunset;
-  bg.fillRect(0,0,480,300);
-  bg.fillStyle = '#ffda66';
-  bg.beginPath();
-  bg.arc(240,80,48,0,Math.PI*2);
-  bg.fill();
-  for(let y=68;y<107;y+=9){
-    bg.fillStyle=sunset;
-    bg.fillRect(188,y,104,Math.floor((y-50)/10));
+  // The skyline is drawn once per game opening, never in the racing loop.
+  function patch(color,x,y,w,h){
+    bg.fillStyle=color;
+    bg.fillRect(x,y,w,h);
   }
-  for(let i=0;i<48;i++){
-    const x=i*10;
-    const y=95-Math.floor((i*139%61)*Math.abs(x-240)/230);
-    bg.fillStyle='#29194d';
-    bg.fillRect(x,y,10,112-y);
-    bg.fillStyle=i%2?'#e15ec6':'#71ffff';
-    for(let j=y+5;j<105;j+=6)bg.fillRect(x+3,j,3,2);
+  function moonrise(){
+    for(let i=0;i<96;i++)patch('#e7fcff',i*83%480,(i*i*19+5*i)%79,1,1);
+    for(let x=0;x<480;x+=2){
+      const y=Math.round(52+15*Math.sin(x*.038)+9*Math.cos(x*.073));
+      const wisp=bg.createLinearGradient(0,y-50-x*37%13,0,y);
+      wisp.addColorStop(0,'#4e83ff00');
+      wisp.addColorStop(.85,'#57ffe49c');
+      wisp.addColorStop(1,'#65fcff00');
+      patch(wisp,x,0,2,y);
+    }
+    const halo=bg.createRadialGradient(240,46,25,240,46,65);
+    halo.addColorStop(0,'#c6ffffa1');
+    halo.addColorStop(1,'#3aaaff00');
+    patch(halo,175,0,130,110);
+    for(let y=-26;y<=26;y++){
+      const span=Math.round(Math.sqrt(26*26-y*y));
+      patch('#edffff',240-span,46+y,span*2,1);
+    }
+    patch('#caf4ff',221,39,9,4);
+    patch('#caf4ff',226,42,10,5);
+    patch('#caf4ff',242,58,9,4);
+    // Starlight traces the head, flipper and forked tail.
+    const whale=[[84,34],[92,21],[110,15],[137,21],[159,31],[168,20],
+      [185,17],[176,29],[185,40],[169,39],[158,35],[134,40],[128,50],
+      [117,41],[96,41],[84,34]];
+    bg.beginPath();
+    for(const [x,y] of whale)bg.lineTo(x,y);
+    bg.strokeStyle='#affffeb3';
+    bg.stroke();
+    for(const [x,y] of whale)patch('#dbffff',x-1,y-1,2,2);
+    patch('#fff',98,29,3,3);
   }
-  bg.fillStyle='#170e35';
-  bg.fillRect(0,110,480,190);
+  function sakura(){
+    // Layered ridges, a snow cap and a branch of clustered blossoms.
+    for(let y=0;y<71;y++){
+      const span=12+Math.floor(y*1.1+y*y/120);
+      patch('#785493',240-span,27+y,span*2,1);
+      patch('#a678b4',240-span,27+y,span+Math.floor(y*.42),1);
+      patch('#cc92bb',240-span,27+y,Math.floor(y*.8),1);
+      if(y<20)patch('#ffeaf2',240-span,27+y,span*2,1);
+    }
+    for(let x=-30;x<=30;x+=3){
+      patch('#ffeaf2',240+x,47,3,2+(x*x+3*x+7)%14);
+    }
+    for(let i=0;i<13;i++)patch('#ffdfd69c',(i*91)%480,48+i*5%28,12+i*7%32,2);
+    for(let x=0;x<132;x+=2){
+      const y=Math.round(7+x*.27+6*Math.sin(x*.06));
+      patch('#49254f',x,y,2,6-Math.floor(x/25));
+    }
+    for(const [x,y] of [[8,9],[23,29],[36,17],[54,20],[76,25],[97,31],[119,43],[470,8],[445,11],[429,16]]){
+      for(let i=0;i<23;i++){
+        const px=x+i*19%31-15,py=y+i*7%19-9;
+        patch(['#df5393','#ff95b9','#ffccdb'][i%3],px,py,7,5);
+        patch('#fff1df',px+1,py,2,2);
+      }
+    }
+    for(let i=0;i<40;i++)patch('#ffe1ed',i*89%480,i*67%74,3,2);
+  }
+  function paintSky(scene){
+    const night=scene==='moonrise',spring=scene==='sakura';
+    const colors=night?['#070b39','#214d91','#52d9f2']:spring?
+      ['#923f91','#ff91ab','#ffdbad']:['#191047','#973777','#fa7761'];
+    const sky=bg.createLinearGradient(0,0,0,108);
+    sky.addColorStop(0,colors[0]);
+    sky.addColorStop(.55,colors[1]);
+    sky.addColorStop(1,colors[2]);
+    patch(sky,0,0,480,110);
+    if(night)moonrise();
+    else if(spring)sakura();
+    else{
+      bg.fillStyle='#ffda66';
+      bg.beginPath();
+      bg.arc(240,80,48,0,Math.PI*2);
+      bg.fill();
+      for(let y=68;y<107;y+=9)patch(sky,188,y,104,Math.floor((y-50)/10));
+    }
+    for(let i=0;i<48;i++){
+      const x=i*10;
+      const y=95-Math.floor((i*139%61)*Math.abs(x-240)/230);
+      patch(night?'#111b48':spring?'#49244e':'#29194d',x,y,10,112-y);
+      const light=i%2?(night?'#8095ff':'#e15ec6'):(spring?'#ffce86':'#71ffff');
+      for(let j=y+5;j<105;j+=6)patch(light,x+3,j,3,2);
+    }
+    patch('#170e35',0,110,480,190);
+  }
 
   // Camera faces +Z. A lane is two units wide.
   function polygon(color,...vertices){
@@ -169,6 +235,7 @@
     lane=Math.max(-1,Math.min(1,lane+direction));
   }
   $('#play').onclick=()=>{
+    paintSky(document.documentElement.dataset.scene);
     reset();
     dialog.showModal();
     draw();

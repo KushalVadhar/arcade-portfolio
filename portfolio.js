@@ -28,7 +28,7 @@ function lettering(word, y, colors) {
     <use class="face" href="#${word}" fill="${colors[0]}"/>
     </g>`;
 }
-$('.wordmark').innerHTML = `<svg viewBox="0 0 54 21.6">${lettering('KUSHAL',0,['#fff9e8','#d9c7e2','#9181b1'])}${lettering('VADHAR',11.6,['#ffd448','#ff9e28','#c55524'])}</svg>`;
+$('.wordmark').innerHTML = `<svg viewBox="0 0 54 21.6">${lettering('KUSHAL',0,['#fff9e8','#d9c7e2','#9181b1'])}${lettering('VADHAR',11.6,['var(--title-face)','var(--title-rim)','var(--title-base)'])}</svg>`;
 for (let i=0; i<28; i++) {
   const star = document.createElement('i');
   const size = i%4 ? 2 : 3;

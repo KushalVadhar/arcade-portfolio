@@ -4,7 +4,13 @@
 
 [![Kushal Vadhar, Flutter developer and frontend engineer](assets/preview.jpg)](https://kushalvadhar.github.io/arcade-portfolio/)
 
-I build Flutter apps for Android, iOS and the web. This portfolio takes you from a sunset rooftop to a nighttime mailbox, with six projects along the way.
+I build Flutter apps for Android, iOS and the web. This portfolio takes you from a rooftop to a nighttime mailbox, with six projects along the way.
+
+## Pick a skyline
+
+[Sunset](https://kushalvadhar.github.io/arcade-portfolio/) · [Moonrise](https://kushalvadhar.github.io/arcade-portfolio/?scene=moonrise) · [Sakura](https://kushalvadhar.github.io/arcade-portfolio/?scene=sakura)
+
+Use the scene icons beside Play or tap the sun, moon or mountain. Pet the rooftop cat for a wallpaper of your current view. The scene also changes the sky in Neon Rush.
 
 ## How it works
 
@@ -28,9 +34,10 @@ GitHub Pages serves the root of `main`. Keep the files together, including the `
 - `portfolio.js` contains the six project descriptions, links, pixel cover designs, navigation and optional sounds.
 - `nexus-preview.js` and `nexus-preview.css` implement the interactive workflow example.
 - `style.css` controls layout, typography, motion preferences and the 3D cartridge interaction.
+- `rooftop.js` and `rooftop.css` handle the scene switcher, weather and cat. The page loads only the selected rooftop artwork, and the scene travels with shared links.
 - `game.js` runs Neon Rush. Move with the arrow keys, A and D, or the on-screen buttons. Press Space to pause and Escape to close. The best score stays in browser storage.
 - `assets/Kushal-Vadhar-Resume.pdf` is a one-page public résumé with email, LinkedIn and GitHub contact links. Replace it under the same name to update the download.
 
 ## Credits
 
-Project information and the [Nexus screenshot](https://github.com/KushalVadhar/nexus-ai) come from my public repositories and résumé. The two rooftop scenes are original AI-generated illustrations. Press Start 2P and Space Grotesk are distributed under the SIL Open Font License.
+Project information and the [Nexus screenshot](https://github.com/KushalVadhar/nexus-ai) come from my public repositories and résumé. The rooftop scenes are original AI-generated illustrations. Press Start 2P and Space Grotesk are distributed under the SIL Open Font License.
